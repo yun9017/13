@@ -8,24 +8,31 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <math.h>
 
-struct student{
-    int     ID;         //학점
-    char    name[20];   //이름
-    double  grade;      //학년
+struct point{
+    int     x;
+    int     y;
 };
 
 int main (void){
-    //변수 선언 및 초기화
-    struct student stud = {10, "Juyeop", 4.3};
+    struct point p1,p2;
+    int xdiff,ydiff;
+    double dist;
     
-    //학번 이름 학점 값 변경
-    stud.ID = 17;
-    strcpy(stud.name, "KIM");
-    stud.grade = 2.0;
+    printf("input p1 coordinate (x,y): ");
+    scanf("%d %d", &p1.x, &p1.y);
     
-    // 각각 출력
-    printf("ID ; %i, name : %s, grade : %1f\n", stud.ID, stud.name, stud.grade);
+    printf("input p2 coordinate (x,y): ");
+    scanf("%d %d", &p2.x, &p2.y);
     
+    // p1 p2 간 거리 계산
+    xdiff = p1.x-p2.x;
+    ydiff = p1.y-p2.y;
+    dist = sqrt(xdiff*xdiff + ydiff*ydiff);
+    
+    printf("distance: %1f\n", dist);
+    
+
     return 0;
 }
